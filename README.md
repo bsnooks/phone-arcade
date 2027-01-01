@@ -26,10 +26,10 @@ Sound settings and the two Pinball high scores use device storage. No game serve
 
 The Lilita One, Titan One and Nunito font licenses are in `public/fonts/`.
 
-## Optional GitHub Pages hosting
+## Deploy to GitHub Pages
 
-Pushing the source alone does not trigger the included workflow. GitHub Free supports Pages for public repositories. For a personal account, Pages from a private source repository requires GitHub Pro, and the resulting website is still public. Anyone who can load the site can download its JavaScript and the cartoon. The original photo is absent from this project.
+Every push to `main`, including a merged pull request, triggers the [Pages workflow](https://github.com/bsnooks/phone-arcade/actions/workflows/pages.yml). It builds the app and runs the tests with `npm test`. Only a successful build and test run can deploy `dist/` to [Adriana’s Arcade](https://bsnooks.github.io/phone-arcade/).
 
-To publish when ready, choose **Settings → Pages → Build and deployment → Source → GitHub Actions** in a supported repository. Open **Actions → Publish arcade to GitHub Pages → Run workflow**, select the default branch and run it. The workflow builds and tests the app, then deploys only the generated dist folder. Repeat the manual run for updates.
+To redeploy without a new commit, open **Actions → Publish arcade to GitHub Pages → Run workflow** and select `main`. Keep **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**.
 
-Open the resulting HTTPS address ending in a slash in Safari. Install from this new address even if you already installed a workspace preview. The icon, offline cache, and scores are associated with the installation and origin. Scores from a different host do not transfer automatically.
+The site is public. Anyone can download its JavaScript and cartoon. The original photo is absent from this project.
