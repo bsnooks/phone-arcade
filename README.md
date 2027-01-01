@@ -48,6 +48,6 @@ The game samples skills from [Alberta’s mathematics curriculum by grade](https
 
 | Grade | Examples |
 | --- | --- |
-| 3 | Order whole numbers, read an analog clock, count arrays, add and subtract within 1,000, connect multiplication facts through 10 × 10 with equal sharing. |
+| 3 | Order two-digit numbers, read quarter hours, count small groups of crystals, add or subtract within 100 and judge one number sentence within 20. This introductory level does not require multiplication or division facts. |
 | 4 | Place tenths on a line, model decimals, measure rectangular area, calculate with hundredths, multiply or divide a three-digit number by a one-digit number. |
 | 5 | Work with hundredths, shade sums or differences of fractions with like denominators, find perimeter, multiply three-digit by two-digit numbers, evaluate expressions. |

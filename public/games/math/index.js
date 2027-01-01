@@ -16,6 +16,25 @@ function records() {
   return `<div class="escape-record"><span>Total escapes <b>${escapes}</b></span><span>Best <b>${best} pts</b></span></div>`
 }
 const key = `<svg viewBox="0 0 32 32" aria-hidden="true" class="magic-key"><path fill="currentColor" stroke="#211530" stroke-width="1.7" stroke-linejoin="round" fill-rule="evenodd" d="M14 16A9 9 0 1 1 18 20L8 30H2v-6h4v-4h4zM18 10a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0"/></svg>`
+// The arch follows the door in dungeon.webp, in the artwork's own coordinates.
+// The wall has an actual opening, so the next room is visible as the door swings.
+function passage(from) {
+  const arch = 'M390 431 V232 A150 150 0 0 1 690 232 V431 Z'
+  return `<svg class="passage room-${from}" viewBox="0 0 1080 537" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <clipPath id="arch"><path d="${arch}"/></clipPath>
+      <clipPath id="wall"><path clip-rule="evenodd" d="M0 0 H1080 V537 H0 Z ${arch}"/></clipPath>
+    </defs>
+    <image href="art/dungeon.webp" width="1080" height="537" clip-path="url(#wall)"/>
+    <g clip-path="url(#arch)">
+      <rect class="door-shadow" width="1080" height="537" fill="#140e2b"/>
+      <g class="door-leaf">
+        <image href="art/dungeon.webp" width="1080" height="537" clip-path="url(#arch)"/>
+      </g>
+    </g>
+  </svg>`
+}
+
 function mount(root, { grade: gradeIndex }, _finish, signal) {
   const grade = gradeIndex + 3
   const rooms = makeRun(grade)
@@ -30,17 +49,19 @@ function mount(root, { grade: gradeIndex }, _finish, signal) {
   const button = (step, name) => `<button class="pill" data-step="${step}">${name}</button>`
   function scene(cleared, body) {
     const escaped = cleared === rooms.length
+    const arriving = phase === 'solved' || phase === 'escaped'
+    const label = arriving ? `Room ${cleared} cleared` : `Room ${cleared + 1} of ${rooms.length}`
     root.innerHTML = `<div class="quest-hud">
       <span>Grade ${grade}</span>
       <div class="keys" role="img" aria-label="${cleared} of ${rooms.length} keys">${rooms.map((_, i) => `<i class="${i < cleared ? 'earned' : ''}">${key}</i>`).join('')}</div>
       <span>${icon('star')} ${score} pts</span>
     </div>
     <div class="quest-panel">
-      <div class="view room-${room} ${escaped ? 'outside' : ''}">
+      <div class="view room-${cleared} ${escaped ? 'outside' : ''} ${p.type === 'grid' ? 'compact' : ''}">
         <div class="scenery"></div>
-        ${phase === 'solved' || phase === 'escaped' ? '<div class="shine">' + icon('spark').repeat(5) + '</div>' : ''}
+        ${arriving ? passage(room) : ''}
         <img src="art/math.webp" alt="Adriana with the magic key">
-        ${!escaped ? `<span>Room ${room + 1} of ${rooms.length}</span>` : ''}
+        ${!escaped ? `<span>${label}</span>` : ''}
       </div>
       <section class="parchment">${body}</section>
     </div>`

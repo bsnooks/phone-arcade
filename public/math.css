@@ -571,9 +571,6 @@ body:has(.escape) #scene {
   .puzzle {
     margin-top: 8px;
   }
-  .game:has(.puzzle-grid) .view {
-    height: 13svh;
-  }
   .digits button.choice {
     min-height: 38px;
   }
@@ -584,11 +581,11 @@ body:has(.escape) #scene {
 .steps output {
   font-size: clamp(16px, 4.25vw, 21px);
 }
-.game:has(.puzzle-grid) .view {
+.view.compact {
   height: clamp(88px, 15svh, 145px);
 }
 @media (max-height: 750px) {
-  .game:has(.puzzle-grid) .view {
+  .view.compact {
     height: clamp(74px, 12svh, 90px);
   }
   .tile-grid {
@@ -598,81 +595,72 @@ body:has(.escape) #scene {
     margin-top: 10px;
   }
 }
+.room-0 {
+  --tone: none;
+}
+.room-1 {
+  --tone: hue-rotate(48deg);
+}
+.room-2 {
+  --tone: hue-rotate(-35deg);
+}
+.room-3 {
+  --tone: hue-rotate(170deg);
+}
 .view .scenery {
   position: absolute;
   inset: 0;
-  background: url(art/dungeon.webp) center 43% / cover;
-}
-.room-1 .scenery {
-  filter: hue-rotate(48deg);
-}
-.room-2 .scenery {
-  filter: hue-rotate(-35deg);
-}
-.room-3 .scenery {
-  filter: hue-rotate(170deg);
+  background: url(art/dungeon.webp) center / cover;
+  filter: var(--tone, none);
 }
 .outside .scenery {
   background-image: url(art/castle.webp);
-  filter: none;
 }
-.shine {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 48%, #fff4ab9e, transparent 22%);
-  animation: glow 1.3s ease-out;
+.passage {
+  display: none;
 }
-.shine svg {
-  position: absolute;
-  width: 6%;
-  height: auto;
-  color: #fffacb;
-  filter: drop-shadow(0 0 6px #ffc737);
-  animation: sparkle 1.6s ease-in-out infinite alternate;
+@media (prefers-reduced-motion: no-preference) {
+  .passage {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: var(--tone);
+    pointer-events: none;
+    animation: through-arch 620ms 310ms ease-in-out both;
+  }
+  .door-leaf {
+    transform-origin: 390px 260px;
+    animation: open-door 570ms ease-in-out both;
+  }
+  .door-shadow {
+    animation: enter-light 600ms 180ms ease-out both;
+  }
 }
-.shine svg:first-child {
-  top: 20%;
-  left: 36%;
+@keyframes open-door {
+  to {
+    transform: perspective(850px) rotateY(92deg);
+  }
 }
-.shine svg:nth-child(2) {
-  top: 13%;
-  left: 58%;
-  animation-delay: 0.3s;
-}
-.shine svg:nth-child(3) {
-  top: 55%;
-  left: 54%;
-  width: 8%;
-  animation-delay: 0.1s;
-}
-.shine svg:nth-child(4) {
-  top: 65%;
-  left: 40%;
-  width: 4%;
-  animation-delay: 0.4s;
-}
-.shine svg:nth-child(5) {
-  top: 44%;
-  left: 71%;
-  width: 4%;
-  animation-delay: 0.6s;
-}
-@keyframes glow {
+@keyframes through-arch {
   0% {
-    background-color: #fff9c355;
+    transform: scale(1);
+  }
+  99% {
+    visibility: visible;
   }
   100% {
-    background-color: transparent;
+    transform: scale(4.3);
+    visibility: hidden;
   }
 }
-@keyframes sparkle {
+@keyframes enter-light {
   from {
-    transform: scale(0.64);
-    opacity: 0.55;
+    opacity: 0.92;
   }
   to {
-    transform: scale(1.1);
-    opacity: 1;
+    opacity: 0;
   }
 }
 .columns,

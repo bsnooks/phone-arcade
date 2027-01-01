@@ -19,12 +19,13 @@ function bridge(grade) {
   const places = grade - 3
   const step = pick(
     [
-      [5, 10, 25],
+      [1, 2, 5, 10],
       [1, 2, 5],
       [2, 5, 10, 25],
     ][places],
   )
-  const left = roll(1, Math.floor((1000 - 6 * step) / step)) * step
+  const limit = grade === 3 ? 100 : 1000
+  const left = roll(1, Math.floor(limit / step) - 6) * step
   const label = (i) => fixed(left + i * step, places)
   const answer = pick([1, 2, 4, 5])
   const start = answer < 3 ? 0 : 3
@@ -41,7 +42,7 @@ function bridge(grade) {
 
 function order(grade) {
   const places = grade - 3
-  const base = roll(1, 8) * 100
+  const base = grade === 3 ? 0 : roll(1, 8) * 100
   const digits = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9])
     .slice(0, 3)
     .sort((a, b) => a - b)
@@ -62,7 +63,7 @@ function order(grade) {
 
 function clock() {
   const hour = roll(1, 12),
-    minute = roll(1, 11) * 5
+    minute = pick([15, 30, 45])
   const time = (h, m) => h + ':' + String(m).padStart(2, '0')
   const answer = time(hour, minute)
   return {
@@ -79,21 +80,21 @@ function clock() {
       time(hour, minute / 5),
     ]),
     hint: 'The short hand shows the hour. Count by fives from 12 to the long hand.',
-    solution: `The short hand has passed ${hour}. The long hand points to ${minute / 5}, so count ${minute / 5} × 5 = ${minute} minutes.`,
+    solution: `The short hand is past ${hour}. Count by fives to the ${minute / 5} for ${minute} minutes. It’s ${answer}.`,
   }
 }
 
 function grid(grade) {
-  const rows = roll(3, 6),
-    cols = roll(5, 9)
+  const rows = grade === 3 ? roll(2, 4) : roll(3, 6),
+    cols = grade === 3 ? roll(2, 5) : roll(5, 9)
   const base = { type: 'grid', title: 'The Crystal Vault', rows, cols }
   if (grade === 3)
     return {
       ...base,
       answer: rows * cols,
       prompt: 'How many crystals are in the vault?',
-      hint: `Count one row, then skip-count by ${cols} for all ${rows} rows.`,
-      solution: `${rows} rows of ${cols} crystals make ${rows} × ${cols} = ${rows * cols}.`,
+      hint: `Count ${cols} crystals in the first row. Add ${cols} more for each new row.`,
+      solution: `Add the rows. ${Array(rows).fill(cols).join(' + ')} = ${rows * cols} crystals.`,
     }
   if (grade === 4)
     return {
@@ -143,12 +144,31 @@ function potion(grade) {
 }
 
 function coins(grade) {
-  const decimal = grade !== 3
   const subtract = pick([true, false])
+  if (grade === 3) {
+    const start = roll(21, 70)
+    const change = pick([roll(2, 9), 10, 20])
+    const answer = subtract ? start - change : start + change
+    const direction = subtract ? 'back' : 'forward'
+    const counting = change >= 10 ? 'by tens' : 'by ones'
+    const steps = change >= 10 ? change / 10 : change
+    return {
+      type: 'number',
+      title: 'The Dragon’s Hoard',
+      columns: true,
+      answer,
+      prompt: subtract
+        ? `You have ${start} coins. You give the dragon ${change}. How many are left?`
+        : `You have ${start} coins. You find ${change} more. How many do you have now?`,
+      equation: `${start} ${subtract ? '−' : '+'} ${change}`,
+      hint: `Start at ${start}. Count ${direction} ${counting} for ${steps} ${steps === 1 ? 'step' : 'steps'}.`,
+      solution: `Count ${direction} from ${start} to ${answer}. You have ${answer} ${answer === 1 ? 'coin' : 'coins'}.`,
+    }
+  }
   const a = roll(301, grade === 5 ? 8999 : 799)
   const b = roll(21, 199)
   const answer = subtract ? a - b : a + b
-  const show = (n) => fixed(n, decimal ? 2 : 0)
+  const show = (n) => fixed(n, 2)
   const op = subtract ? '−' : '+'
   const round = Math.ceil(b / 10) * 10
   const adjusted = subtract ? a - round : a + round
@@ -157,19 +177,13 @@ function coins(grade) {
     type: 'number',
     title: 'The Dragon’s Hoard',
     columns: true,
-    decimal,
+    decimal: true,
     answer: show(answer),
-    prompt: decimal
-      ? subtract
-        ? 'How many grams of gold are left after buying a spell?'
-        : 'How many grams of gold are in both chests?'
-      : subtract
-        ? 'How many coins are left after paying the dragon?'
-        : 'How many coins are in both treasure chests?',
+    prompt: subtract
+      ? 'How many grams of gold are left after buying a spell?'
+      : 'How many grams of gold are in both chests?',
     equation: `${show(a)} ${op} ${show(b)}`,
-    hint: decimal
-      ? 'Line up the decimal points. Work from hundredths to tenths to ones.'
-      : 'Start at the ones and work left. Remember that 10 ones make a ten.',
+    hint: 'Line up the decimal points. Work from hundredths to tenths to ones.',
     solution: extra
       ? `Try rounding. ${show(a)} ${op} ${show(round)} = ${show(adjusted)}. ${subtract ? 'Add back' : 'Subtract'} ${show(extra)} to get ${show(answer)}.`
       : `${show(a)} ${op} ${show(b)} = ${show(answer)}. Check by reversing the operation.`,
@@ -210,7 +224,7 @@ function seal(grade) {
     }
   }
   const groups = roll(3, 9)
-  const answer = grade === 3 ? roll(3, 10) : roll(4, 9) * 10 + roll(1, 9)
+  const answer = roll(4, 9) * 10 + roll(1, 9)
   const total = groups * answer
   return {
     type: 'number',
@@ -218,19 +232,39 @@ function seal(grade) {
     answer,
     prompt: `Share ${total} gems equally among ${groups} griffins. How many does each get?`,
     equation: `${total} ÷ ${groups}`,
-    hint:
-      grade === 3
-        ? `Think of the matching multiplication. ${groups} times what equals ${total}?`
-        : `Give each griffin ${Math.floor(answer / 10) * 10} gems first. Split the remaining ${total % (groups * 10)} equally.`,
+    hint: `Give each griffin ${Math.floor(answer / 10) * 10} gems first. Split the remaining ${total % (groups * 10)} equally.`,
     solution: `Each gets ${answer}. Check by multiplying back. ${groups} × ${answer} = ${total}.`,
   }
 }
 
-function balance(grade) {
+// One small fact at a time, like CBE’s Grade 3 Equation Detective activity.
+function truthGate() {
+  const a = roll(2, 9)
+  const b = roll(1, 9)
+  const subtract = pick([true, false])
+  const fact = subtract ? `${a + b} − ${b}` : `${a} + ${b}`
+  const value = subtract ? a : a + b
+  const shown = value + pick([0, 0, -1, 1])
+  return {
+    type: 'truth',
+    title: 'The Truth Gate',
+    prompt: 'Is this number sentence true or false?',
+    equation: `${fact} = ${shown}`,
+    choices: ['True', 'False'],
+    answer: value === shown ? 'True' : 'False',
+    hint: `Start at ${subtract ? a + b : a}. Count ${subtract ? 'back' : 'forward'} ${b}. Do you land on ${shown}?`,
+    solution:
+      value === shown
+        ? `True! ${fact} makes ${value}. Both sides are the same.`
+        : `False! ${fact} makes ${value}. The other side shows ${shown}.`,
+  }
+}
+
+function balance() {
   const a = roll(3, 9),
-    b = grade === 3 ? roll(3, 10) : roll(12, 24)
+    b = roll(12, 24)
   const value = a * b,
-    split = grade === 3 ? 2 : 10
+    split = 10
   const valid = [`${value} ÷ ${a} = ${b}`, `${a} × ${b} = ${a * split} + ${a * (b - split)}`]
   const falsehoods = [`${b} × ${a} = ${value + a}`, `${value} ÷ ${b} = ${a + 1}`]
   return {
@@ -249,7 +283,7 @@ export function makeRun(grade) {
     pick([bridge, order]),
     pick(grade === 3 ? [grid, clock] : [grid, potion]),
     grade === 3 ? coins : pick([coins, packs]),
-    pick([seal, balance]),
+    grade === 3 ? truthGate : pick([seal, balance]),
   ].map((make) => make(grade))
 }
 
@@ -261,6 +295,7 @@ export function correct(p, input) {
       return input.length === p.answer.length && p.answer.every((n) => input.includes(n))
     case 'shade':
       return new Set(input).size === p.answer
+    case 'truth':
     case 'clock':
     case 'line':
       return p.answer === input

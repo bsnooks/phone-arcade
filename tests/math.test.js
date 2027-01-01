@@ -18,6 +18,10 @@ function calculate(text) {
 }
 function solve(p, grade) {
   switch (p.type) {
+    case 'truth': {
+      const [left, right] = p.equation.split(' = ')
+      return [calculate(left) === Number(right) ? 'True' : 'False']
+    }
     case 'clock':
       assert.equal(new Set(p.choices).size, 4)
       return [p.hour + ':' + String(p.minute).padStart(2, '0')]
@@ -52,7 +56,7 @@ function solve(p, grade) {
         ? calculate(p.equation.split(' + ')[0].replace('x', p.prompt.match(/\d+/)[0])) +
           Number(p.equation.split(' + ')[1])
         : calculate(p.equation)
-      if (grade === 3) assert.ok(n > 0 && n <= 1000 && Number.isInteger(n))
+      if (grade === 3) assert.ok(n > 0 && n <= 100 && Number.isInteger(n))
       return (p.decimal ? n.toFixed(2) : String(n)).split('')
     }
   }
@@ -64,6 +68,10 @@ test('generated puzzles can be solved through the game controls in each grade', 
     for (let i = 0; i < 300; i++) {
       const run = makeRun(grade)
       assert.equal(run.length, 4)
+      if (grade === 3) {
+        assert.equal(run[3].type, 'truth')
+        assert.doesNotMatch(JSON.stringify(run), /[×÷]/)
+      }
       for (const p of run) {
         types.add(p.type)
         assert.ok(p.hint && p.solution)
@@ -82,7 +90,14 @@ test('generated puzzles can be solved through the game controls in each grade', 
     }
     assert.deepEqual(
       types,
-      new Set(['balance', 'grid', 'line', 'number', 'order', grade === 3 ? 'clock' : 'shade']),
+      new Set([
+        grade === 3 ? 'truth' : 'balance',
+        'grid',
+        'line',
+        'number',
+        'order',
+        grade === 3 ? 'clock' : 'shade',
+      ]),
     )
   }
 })
@@ -97,4 +112,23 @@ test('decimal entry accepts equivalent notation and supports correction', () => 
 })
 test('stars give at most 30 points and the middle zone is best', () => {
   assert.deepEqual([0, 20, 40, 50, 60, 80, 100].map(bonusScore), [10, 20, 30, 30, 30, 20, 10])
+})
+
+test('Grade 3 ends with one small addition or subtraction fact, with both outcomes possible', (t) => {
+  t.mock.method(Math, 'random', seeded(124))
+  const outcomes = new Set()
+  for (let i = 0; i < 100; i++) {
+    const [first, second, , gate] = makeRun(3)
+    assert.ok((first.labels ?? first.choices).every((v) => Number(v) <= 100))
+    if (second.type === 'grid') assert.ok(second.answer <= 20)
+    else assert.ok([15, 30, 45].includes(second.minute))
+    assert.match(gate.equation, /^\d+ [−+] \d+ = \d+$/)
+    assert.ok(gate.equation.match(/\d+/g).every((n) => Number(n) <= 20))
+    const [answer] = solve(gate, 3)
+    const wrong = answer === 'True' ? 'False' : 'True'
+    assert.ok(!correct(gate, change(gate, null, wrong)))
+    assert.ok(correct(gate, change(gate, wrong, answer)))
+    outcomes.add(answer)
+  }
+  assert.deepEqual(outcomes, new Set(['True', 'False']))
 })

@@ -1,7 +1,7 @@
 import { icon } from '../../art.js'
 
 export const keypad = (p) => p.type === 'number' || p.type === 'grid'
-export const empty = (p) => (keypad(p) ? '' : ['line', 'clock'].includes(p.type) ? null : [])
+export const empty = (p) => (keypad(p) ? '' : ['line', 'clock', 'truth'].includes(p.type) ? null : [])
 export function ready(p, input) {
   if (keypad(p)) return /\d/.test(input) && !input.endsWith('.')
   if (p.type === 'order') return input.length === p.answer.length
@@ -19,7 +19,7 @@ export function change(p, input, value) {
     return input === '0' ? value : input + value
   }
   if (p.type === 'line') return Number(value)
-  if (p.type === 'clock') return value
+  if (p.type === 'clock' || p.type === 'truth') return value
   if (input.includes(value)) return input.filter((v) => v !== value)
   if (p.type === 'balance' && input.length === 2) return [input[1], value]
   return [...input, value]
@@ -64,8 +64,9 @@ export function controls(p, grade) {
       return `<div class="steps"><output></output>${reset}</div><div class="pair-grid">${p.choices.map((v) => tile(v, v)).join('')}</div>`
     case 'balance':
       return `<div class="spells">${p.choices.map((v) => tile(v, v)).join('')}</div>`
+    case 'truth':
     case 'clock':
-      return `${clock(p.hour, p.minute)}<div class="pair-grid">${p.choices.map((v) => tile(v, v)).join('')}</div>`
+      return `${p.type === 'truth' ? `<div class="equation">${p.equation}</div>` : clock(p.hour, p.minute)}<div class="pair-grid">${p.choices.map((v) => tile(v, v)).join('')}</div>`
   }
 }
 export function update(root, p, input) {
