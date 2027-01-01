@@ -1,11 +1,12 @@
 import { icon, portrait, brand, scene } from './art.js'
 import { beep, sound, toggleSound, circle, pill, read } from './platform.js'
+import math from './games/math/index.js'
 import tic from './games/tic.js'
 import dots from './games/dots.js'
 import pin from './games/pin.js'
 import hang from './games/hang.js'
 
-const games = [tic, dots, pin, hang]
+const games = [math, tic, dots, pin, hang]
 const app = document.querySelector('#app')
 const dialog = document.querySelector('dialog')
 document.querySelector('#scene').innerHTML = scene

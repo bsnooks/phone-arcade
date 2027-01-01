@@ -19,6 +19,7 @@ test('service worker serves every shipped resource with the network disabled', a
       return stored.get(url)
     },
   }
+  const deleted = []
   const sandbox = {
     URL,
     Request,
@@ -29,7 +30,12 @@ test('service worker serves every shipped resource with the network disabled', a
         handlers[event] = fn
       },
     },
-    caches: { open: async () => cache, keys: async () => [] },
+    caches: {
+      open: async () => cache,
+      keys: async () => ['adriana-previous', 'adriana-other-path'],
+      match: async (url, options) => url === base && options.cacheName === 'adriana-previous',
+      delete: async key => deleted.push(key),
+    },
     fetch: () => assert.fail('Unexpected network request'),
   }
   vm.runInNewContext(readFileSync('dist/sw.js', 'utf8'), sandbox)
@@ -43,6 +49,7 @@ test('service worker serves every shipped resource with the network disabled', a
   }
   await dispatch('install')
   await dispatch('activate')
+  assert.deepEqual(deleted, ['adriana-previous'])
   for (const item of readdirSync('dist', { recursive: true, withFileTypes: true })) {
     if (!item.isFile() || item.name === 'sw.js') continue
     const path = item.parentPath + '/' + item.name

@@ -1,0 +1,715 @@
+/* Arcade feature tile */
+.tile.math {
+  grid-column: 1/-1;
+  background:
+    linear-gradient(96deg, #ffacc3 18%, #ff8eae 43%, #f585b000 73%),
+    url(art/dungeon.webp) right center/55% auto no-repeat,
+    var(--pink);
+}
+.tile.math img {
+  right: 28%;
+  height: 102%;
+  top: 0;
+  width: 24%;
+  filter: drop-shadow(1px 3px 0 #4b1f6b44);
+}
+.tile.math .s1 {
+  left: 44%;
+  top: 20%;
+}
+.tile.math .s2 {
+  right: 50%;
+  bottom: 18%;
+}
+.tile.math .s3 {
+  right: 5%;
+  bottom: 14%;
+}
+@media (min-width: 701px) {
+  .gallery {
+    width: min(910px, 100%, 105svh);
+    gap: clamp(18px, 2.5svh, 25px);
+  }
+  .tile {
+    aspect-ratio: 2.62;
+  }
+  .tile-info {
+    gap: 4cqw;
+  }
+  .tile img {
+    right: 3%;
+  }
+  .tile.math {
+    aspect-ratio: 5.7;
+  }
+  .tile.math .tile-info {
+    left: 4%;
+    gap: 1.3cqw;
+  }
+  .tile.math .label {
+    font-size: 5.6cqw;
+  }
+  .tile.math .play {
+    font-size: 2.65cqw;
+    gap: 1cqw;
+    border-width: 2.5px;
+    height: 4.8cqw;
+    padding-inline: 2.5cqw;
+  }
+  .tile.math > .icon {
+    width: 2.5%;
+  }
+  .brand {
+    width: min(550px, 57vw, 58svh);
+    margin-bottom: 1.4svh;
+  }
+  .choose {
+    margin-bottom: 2svh;
+  }
+  .lives {
+    margin-top: 3svh;
+  }
+}
+@media (max-width: 700px) {
+  .tile {
+    aspect-ratio: 3.52;
+  }
+  .tile-info {
+    gap: 2.6cqw;
+  }
+  .gallery {
+    gap: 13px;
+  }
+  .brand {
+    margin-bottom: 10px;
+  }
+  .choose {
+    margin-bottom: 13px;
+  }
+  .tile.math {
+    aspect-ratio: 3.13;
+    background:
+      linear-gradient(94deg, #ffacc3 17%, #ff8eae 50%, #ff8eae20 89%),
+      url(art/dungeon.webp) right center/65% auto no-repeat,
+      var(--pink);
+  }
+  .tile.math img {
+    right: 1%;
+    width: 36%;
+    top: 1%;
+    height: 100%;
+  }
+  .tile.math .s1 {
+    left: 60%;
+    top: 14%;
+  }
+  .tile.math .s2 {
+    right: 39%;
+    bottom: 16%;
+  }
+  .tile.math .s3 {
+    right: 2%;
+  }
+  .lives {
+    margin-top: 18px;
+  }
+}
+.escape-record {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 12px;
+  padding: 12px 0 0;
+  font-size: 15px;
+}
+.escape-record span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.escape-record b {
+  font: 400 24px Lilita;
+}
+body:has(.escape) {
+  background:
+    radial-gradient(ellipse at 50% 29%, #60439180, transparent 70%),
+    radial-gradient(#ffffff14 1px, transparent 1.7px) center/23px 23px,
+    #20183e;
+}
+body:has(.escape) #scene {
+  display: none;
+}
+.game:has(.escape) {
+  width: min(100%, 520px);
+  padding-inline: clamp(11px, 3vw, 16px);
+  --accent: var(--gold);
+}
+.game:has(.escape) header {
+  margin-bottom: 12px;
+}
+.game:has(.escape) header h2 {
+  color: white;
+  font-size: clamp(22px, 6vw, 30px);
+}
+.game:has(.escape) header .circle {
+  box-shadow: 0 3px #100d25;
+}
+.escape {
+  gap: 10px;
+  --accent: var(--gold);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.quest-hud,
+.keys,
+.quest-hud span,
+.quest-actions,
+.reward,
+.steps,
+.rune-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.quest-hud {
+  justify-content: space-between;
+  color: white;
+  width: 100%;
+  font: 400 clamp(16px, 4.5vw, 20px) Lilita;
+  padding: 0 5px;
+  text-shadow: 0 2px 0 #110c25;
+}
+.quest-hud span {
+  gap: 6px;
+  min-width: 23%;
+}
+.quest-hud span:first-child {
+  justify-content: flex-start;
+}
+.quest-hud span:last-child {
+  justify-content: flex-end;
+}
+.quest-hud span svg {
+  width: 1.12em;
+  stroke: var(--ink);
+}
+.keys {
+  gap: 5px;
+}
+.keys i {
+  display: grid;
+  place-items: center;
+  background: #171034;
+  border-radius: 50%;
+  color: #8472a4;
+  width: clamp(29px, 8vw, 37px);
+  aspect-ratio: 1;
+  border: 2px solid #675897;
+}
+.magic-key {
+  width: 84%;
+}
+.keys .earned {
+  background: #593219;
+  border-color: #ffd94d;
+  color: #ffdc43;
+}
+.quest-panel {
+  width: 100%;
+  border: 3px solid #140e2b;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 5px #110c25;
+  background: #fff6df;
+}
+.view {
+  background: #3c2c76;
+  overflow: hidden;
+  position: relative;
+  height: clamp(128px, 22svh, 212px);
+  border-bottom: 3px solid var(--ink);
+}
+.view img {
+  position: absolute;
+  left: 1%;
+  bottom: -2%;
+  height: 83%;
+  filter: drop-shadow(0 2px 3px #29134373);
+}
+.view span {
+  position: absolute;
+  bottom: 9px;
+  right: 10px;
+  background: #221339ed;
+  color: white;
+  padding: 6px 12px;
+  border: 1.5px solid #ffdb6e;
+  border-radius: 20px;
+  font: 400 16px Lilita;
+}
+.parchment {
+  padding: clamp(14px, 2.2svh, 22px) clamp(11px, 4vw, 24px) 21px;
+  background: linear-gradient(#fff9e9, #fff0ca);
+  box-shadow: inset 0 -5px #ffdb97;
+}
+.parchment h3 {
+  font: 400 clamp(24px, 6.8vw, 32px) Lilita;
+  outline: none;
+}
+.parchment p {
+  margin: 8px auto 15px;
+  line-height: 1.3;
+  font-size: clamp(16px, 4.3vw, 19px);
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+.parchment .pill {
+  font-size: 20px;
+  margin-top: 15px;
+  padding: 11px 16px;
+  border-width: 2.5px;
+}
+.parchment > .pill {
+  width: 100%;
+}
+.parchment > .pill + .pill {
+  background: #fffdfa;
+}
+.parchment .choice {
+  font: 400 clamp(20px, 5vw, 24px) Lilita;
+  box-shadow: 0 3px var(--ink);
+  border-radius: 12px;
+}
+.parchment .choice[aria-pressed='true'] {
+  background: var(--mint);
+}
+.quest-actions {
+  gap: 10px;
+}
+.quest-actions .pill {
+  flex: 1;
+}
+.quest-actions [data-step='hint'] {
+  background: white;
+  flex: 0.5;
+}
+.quest-actions button:disabled {
+  background: #ffe091;
+  color: #765741;
+  border-color: #806439;
+  box-shadow: 0 3px #806439;
+}
+.clue:not(:empty) {
+  margin-top: 14px;
+  background: #ede3ff;
+  border: 2px solid #8258bc;
+  border-radius: 14px;
+  padding: 9px;
+  font-size: 15px;
+}
+.puzzle {
+  margin: 12px auto 5px;
+}
+.bridge,
+.benchmarks {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  position: relative;
+}
+.bridge {
+  padding-top: 12px;
+}
+.bridge:before {
+  content: '';
+  position: absolute;
+  top: calc(50% + 4px);
+  height: 5px;
+  background: var(--ink);
+  left: 6%;
+  right: 6%;
+}
+.bridge .stone {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  position: relative;
+}
+.stone:before {
+  content: '';
+  background: #fffefa;
+  width: 75%;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 3px var(--ink);
+}
+.stone[aria-pressed='true'].choice {
+  background: none;
+}
+.stone[aria-pressed='true']:before {
+  background: var(--mint);
+  transform: translateY(-4px);
+}
+.stone[aria-pressed='true']:after {
+  position: absolute;
+  content: '✦';
+  font-size: 21px;
+  top: 50%;
+  transform: translateY(-60%);
+}
+.benchmarks {
+  margin: 6px auto 17px;
+  font: 400 clamp(16px, 4.5vw, 20px) Lilita;
+}
+.benchmarks span:nth-child(2) {
+  grid-column: 4;
+}
+.benchmarks span:last-child {
+  grid-column: 7;
+}
+.steps {
+  gap: 8px;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+.steps output {
+  font: 400 clamp(16px, 4.7vw, 22px) Lilita;
+  flex: 1;
+}
+.steps button {
+  width: 42px;
+}
+.steps button svg,
+.digits svg {
+  width: 0.87em;
+  height: 0.87em;
+}
+.pair-grid,
+.spells,
+.digits {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: 1fr 1fr;
+}
+.pair-grid button {
+  position: relative;
+}
+.pair-grid button[data-rank]:not([data-rank=''])::after {
+  content: attr(data-rank);
+  border-radius: 50%;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  color: white;
+  background: var(--ink);
+  width: 17px;
+  height: 17px;
+  font: 400 14px/17px Lilita;
+}
+.spells {
+  grid-template-columns: 1fr;
+}
+.spells button {
+  font-size: 21px !important;
+}
+.fraction-bar {
+  display: grid;
+  grid-template-columns: repeat(var(--parts), 1fr);
+  margin: 23px 0 9px;
+  border: 3px solid;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.fraction-bar .choice {
+  height: clamp(74px, 12svh, 96px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.fraction-bar .choice + .choice {
+  border-left: 2px solid;
+}
+.fraction-bar button[aria-pressed='true'] {
+  background: linear-gradient(#bff8fa 0 12%, #4adaec 12% 84%, #37bddc 84%) !important;
+}
+.fraction-bar button:focus-visible {
+  outline-offset: -5px;
+}
+.puzzle-shade output,
+.equation,
+.grid-answer {
+  font: 400 clamp(21px, 6vw, 28px) Lilita;
+}
+.equation,
+.grid-answer {
+  margin: 0 auto 12px;
+}
+.grid-answer {
+  font-size: 20px;
+}
+.equation output,
+.grid-answer output {
+  display: inline-block;
+  min-width: 2.8em;
+  padding: 2px 7px;
+  background: #fff;
+  border: 2px dashed #8455b9;
+  border-radius: 10px;
+  color: #563088;
+}
+.digits {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  max-width: 356px;
+  margin: auto;
+}
+.digits button.choice {
+  padding: 4px;
+  min-height: 42px;
+}
+.tile-grid {
+  --side: clamp(13px, 2.55svh, 23px);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--side));
+  width: max-content;
+  margin: 0 auto 9px;
+  border-radius: 4px;
+}
+.tile-grid > * {
+  height: var(--side);
+}
+.tile-grid b {
+  background: #c9a8ff;
+  box-shadow: inset 0 0 0 1px #49226c;
+}
+.tile-grid b:nth-child(even) {
+  background: #e0caff;
+}
+.tile-grid i {
+  clip-path: polygon(50% 0, 90% 41%, 50% 95%, 10% 41%);
+  background: linear-gradient(60deg, #332ba3 45%, #457eec 45% 62%, #4cddea 62%);
+}
+.dial {
+  height: clamp(125px, 19svh, 164px);
+  margin: 0 0 10px;
+}
+.reward {
+  gap: 6px;
+  font: 400 22px Lilita;
+  margin: 0 auto 14px;
+  width: max-content;
+  padding: 5px 15px;
+  background: #ffda52;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+}
+.reward .magic-key {
+  width: 30px;
+  color: var(--gold);
+}
+.parchment .escape-record {
+  border-top: 2px dashed #ddbe81;
+}
+.bonus .star-run {
+  position: relative;
+  height: 35px;
+  margin: 35px 6% 20px;
+  border: 3px solid;
+  border-radius: 16px;
+  background: linear-gradient(
+    90deg,
+    #ff8a87 20%,
+    #ffd95e 20% 40%,
+    #4be8ad 40% 60%,
+    #ffd95e 60% 80%,
+    #ff8a87 80%
+  );
+}
+.star-run .icon {
+  width: 48px;
+  height: 48px;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 3px 0 #38154a55);
+}
+.target-rune {
+  display: block;
+  font-size: 50px;
+  margin-bottom: 12px;
+}
+.rune-row {
+  gap: 8px;
+}
+.rune-row .choice {
+  height: 60px;
+  font-size: 26px;
+}
+.bonus + [data-step='skip'] {
+  background: white;
+}
+@media (max-height: 735px) {
+  .game:has(.escape) {
+    padding-top: max(9px, env(safe-area-inset-top));
+  }
+  .game:has(.escape) header {
+    margin-bottom: 7px;
+  }
+  .view {
+    height: clamp(84px, 18svh, 128px);
+  }
+  .parchment {
+    padding: 12px 12px 17px;
+  }
+  .parchment p {
+    margin: 5px auto 9px;
+    font-size: 16px;
+  }
+  .puzzle {
+    margin-top: 8px;
+  }
+  .game:has(.puzzle-grid) .view {
+    height: 13svh;
+  }
+  .digits button.choice {
+    min-height: 38px;
+  }
+}
+.steps .choice {
+  flex: 0 0 42px;
+}
+.steps output {
+  font-size: clamp(16px, 4.25vw, 21px);
+}
+.game:has(.puzzle-grid) .view {
+  height: clamp(88px, 15svh, 145px);
+}
+@media (max-height: 750px) {
+  .game:has(.puzzle-grid) .view {
+    height: clamp(74px, 12svh, 90px);
+  }
+  .tile-grid {
+    --side: 16px;
+  }
+  .game:has(.puzzle-grid) .parchment .pill {
+    margin-top: 10px;
+  }
+}
+.view .scenery {
+  position: absolute;
+  inset: 0;
+  background: url(art/dungeon.webp) center 43% / cover;
+}
+.room-1 .scenery {
+  filter: hue-rotate(48deg);
+}
+.room-2 .scenery {
+  filter: hue-rotate(-35deg);
+}
+.room-3 .scenery {
+  filter: hue-rotate(170deg);
+}
+.outside .scenery {
+  background-image: url(art/castle.webp);
+  filter: none;
+}
+.shine {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, #fff4ab9e, transparent 22%);
+  animation: glow 1.3s ease-out;
+}
+.shine svg {
+  position: absolute;
+  width: 6%;
+  height: auto;
+  color: #fffacb;
+  filter: drop-shadow(0 0 6px #ffc737);
+  animation: sparkle 1.6s ease-in-out infinite alternate;
+}
+.shine svg:first-child {
+  top: 20%;
+  left: 36%;
+}
+.shine svg:nth-child(2) {
+  top: 13%;
+  left: 58%;
+  animation-delay: 0.3s;
+}
+.shine svg:nth-child(3) {
+  top: 55%;
+  left: 54%;
+  width: 8%;
+  animation-delay: 0.1s;
+}
+.shine svg:nth-child(4) {
+  top: 65%;
+  left: 40%;
+  width: 4%;
+  animation-delay: 0.4s;
+}
+.shine svg:nth-child(5) {
+  top: 44%;
+  left: 71%;
+  width: 4%;
+  animation-delay: 0.6s;
+}
+@keyframes glow {
+  0% {
+    background-color: #fff9c355;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+@keyframes sparkle {
+  from {
+    transform: scale(0.64);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+.columns,
+.stacked > span:first-child {
+  display: none;
+}
+.stacked .columns {
+  display: inline-block;
+  vertical-align: middle;
+  text-align: right;
+  font:
+    800 22px/1.15 ui-monospace,
+    monospace;
+  border-bottom: 2px solid var(--ink);
+}
+@media (max-width: 360px) {
+  .digits button.choice {
+    min-height: 36px;
+  }
+  .quest-actions .pill {
+    font-size: 18px;
+    padding-inline: 10px;
+  }
+  .parchment p {
+    font-size: 15px;
+  }
+  .escape-record {
+    font-size: 14px;
+  }
+  .steps output {
+    font-size: 15px;
+  }
+  .pair-grid button[data-rank]:not([data-rank=''])::after {
+    top: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+  }
+}
