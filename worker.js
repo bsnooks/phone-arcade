@@ -16,7 +16,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       for (const key of await caches.keys()) {
-        if (key.startsWith('adriana-') && key !== CACHE) await caches.delete(key)
+        // A preview can share this host with an arcade at a different path.
+        if (!key.startsWith('adriana-') || key === CACHE) continue
+        if (await caches.match(scope, { cacheName: key, ignoreVary: true })) await caches.delete(key)
       }
       await self.clients.claim()
     })(),
