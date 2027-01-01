@@ -1,12 +1,13 @@
 import { icon, portrait, brand, scene } from './art.js'
 import { beep, sound, toggleSound, circle, pill, read } from './platform.js'
-import math from './games/math/index.js'
 import tic from './games/tic.js'
 import dots from './games/dots.js'
 import pin from './games/pin.js'
 import hang from './games/hang.js'
+import math from './games/math/index.js'
 
-const games = [math, tic, dots, pin, hang]
+// Gallery order follows this list. Append new games unless another position is requested.
+const games = [tic, dots, pin, hang, math]
 const app = document.querySelector('#app')
 const dialog = document.querySelector('dialog')
 document.querySelector('#scene').innerHTML = scene

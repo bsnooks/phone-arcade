@@ -19,7 +19,7 @@ Sound settings and the two Pinball high scores use device storage. No game serve
 ## Add another game
 
 1. Add a module to `public/games/` exporting a default object like the one in `tic.js`. Give it a unique `id`, `name`, CSS color variable name, `intro`, `help`, `fields`, and `mount`.
-2. Add a transparent square WebP illustration to `public/art/<id>.webp`. Import the module in `public/app.js` and add it to the `games` array. The gallery and setup dialog come from that registry.
+2. Add a transparent square WebP illustration to `public/art/<id>.webp`. Import the module in `public/app.js` and append it to the end of the `games` array. New games go at the bottom of the gallery unless a different position is explicitly requested.
 3. Each field has an ID, label, value labels, an optional default index and optional visibility function. The configuration stores zero-based indexes. Use the shared mode and difficulty fields in `platform.js` for games with opponents. See Hangman for custom setup controls and validation.
 4. In `mount(root, options, finish, signal)`, render inside root. Pass the abort signal to global event listeners and guard deferred actions with it. Return optional pause and dispose methods for live simulations. Call `finish(title, message, won)` at the end of the round. Use trusted text for markup and validate any player input before display.
 5. Add tests and run `npm test`. The build automatically adds all public assets to the versioned offline cache.
