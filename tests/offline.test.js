@@ -3,6 +3,14 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import { readFileSync, readdirSync } from 'node:fs'
 
+test('the home screen identifies the release and offline build', () => {
+  const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
+  const [, key] = readFileSync('dist/sw.js', 'utf8').match(/CACHE='adriana-([a-f0-9]{16})'/)
+  const app = readFileSync('dist/app.js', 'utf8')
+  assert.ok(app.includes(`class="version">v${version} · ${key.slice(0, 6)}`))
+  assert.doesNotMatch(app, /__ARCADE_VERSION__/)
+})
+
 test('service worker serves every shipped resource with the network disabled', async () => {
   const base = 'https://example.test/arcade/'
   const handlers = {}

@@ -183,10 +183,33 @@ img {
 }
 .tools {
   position: absolute;
+  left: max(2.8vw, env(safe-area-inset-left));
   right: max(2.8vw, env(safe-area-inset-right));
   top: max(3.4vh, var(--top));
   display: flex;
+  align-items: center;
   gap: 14px;
+}
+.version {
+  color: #695575;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+.version button {
+  color: #5b3185;
+  background: none;
+  text-decoration: underline;
+}
+.version button:not([hidden]) {
+  display: block;
+  margin: auto;
+}
+@media (min-width: 701px) {
+  .version {
+    order: -1;
+    margin-right: auto;
+  }
 }
 .circle,
 .pill,

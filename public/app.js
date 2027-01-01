@@ -14,6 +14,7 @@ document.querySelector('#scene').innerHTML = scene
 const soundButton = () =>
   circle('sound', sound ? 'Mute sound' : 'Turn on sound', sound ? 'sound' : 'mute')
 let game, options, session, modal, result
+let updateReady = false
 let offline = 'Connecting for offline play…'
 function offlineMessage(message) {
   offline = message
@@ -27,7 +28,13 @@ function home() {
   session = game = result = null
   closeDialog()
   app.innerHTML = `<section class="home">
-    <div class="tools">${soundButton()}${circle('gear', 'Settings')}</div>
+    <div class="tools">
+      ${soundButton()}
+      <small class="version">__ARCADE_VERSION__
+        <button data-action="gear" ${updateReady ? '' : 'hidden'}>Update ready</button>
+      </small>
+      ${circle('gear', 'Settings')}
+    </div>
     ${brand}
     <h2 class="choose">${icon('rays')}Pick a game${icon('rays')}</h2>
     <div class="gallery">${games
@@ -198,16 +205,36 @@ document.addEventListener('visibilitychange', () => {
 })
 home()
 const unavailable = 'Offline play is unavailable here.'
+function watchUpdates(registration) {
+  function checkWorker() {
+    const worker = registration.installing
+    worker?.addEventListener('statechange', () => {
+      if (worker.state === 'redundant' && !registration.active) offlineMessage(unavailable)
+      if (worker.state === 'installed' && registration.active) showUpdate()
+    })
+  }
+  function showUpdate() {
+    updateReady = true
+    const button = app.querySelector('.version button')
+    if (button) button.hidden = false
+    offlineMessage('Update ready. Close the arcade and any open arcade tabs, then reopen it to use the new version.')
+  }
+  if (registration.waiting) showUpdate()
+  checkWorker()
+  registration.addEventListener('updatefound', checkWorker)
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && navigator.onLine) registration.update().catch(() => {})
+  })
+}
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker
     .register('./sw.js')
     .then((registration) => {
-      const installing = registration.installing
-      installing?.addEventListener('statechange', () => {
-        if (installing.state === 'redundant' && !registration.active) offlineMessage(unavailable)
-      })
+      watchUpdates(registration)
       return navigator.serviceWorker.ready
     })
-    .then(() => offlineMessage('Ready for offline play.'))
+    .then(() => {
+      if (!updateReady) offlineMessage('Ready for offline play.')
+    })
     .catch(() => offlineMessage(unavailable))
 } else offlineMessage(unavailable)

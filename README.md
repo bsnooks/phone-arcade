@@ -16,6 +16,8 @@ Use Node.js 22 or newer and Python 3. No package installation is needed.
 
 Sound settings and the two Pinball high scores use device storage. No game server, sign-up within the game, analytics, or external assets are required. Multiplayer is local. Hangman keeps a typed secret in the current round only.
 
+The home screen shows the release number from `package.json` and the first six characters of the offline cache ID. Compare this label with the build log to identify the installed copy. The ID changes automatically when the app files, service worker or release number change. When **Update ready** appears, close all open copies of the arcade and reopen it.
+
 ## Add another game
 
 1. Add a module to `public/games/` exporting a default object like the one in `tic.js`. Give it a unique `id`, `name`, CSS color variable name, `intro`, `help`, `fields`, and `mount`.
