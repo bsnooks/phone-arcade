@@ -620,47 +620,152 @@ body:has(.escape) #scene {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Widen the shot vertically, including on the short crystal-grid screens. */
+  .quest-panel {
+    container-type: inline-size;
+  }
+  .view.arriving {
+    container-type: size;
+    background: #100b22;
+    animation: frame-door 2s ease-in-out;
+  }
+  .arriving img {
+    animation: step-aside 2s ease-in-out;
+  }
+  .arriving span {
+    animation: show-room 200ms 1800ms backwards;
+  }
+  .arriving .scenery,
   .passage {
     display: block;
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    /* Match the scenery's center / cover cropping, even in landscape. */
+    width: max(100%, 201.1173cqh);
+    aspect-ratio: 1080 / 537;
+  }
+  .arriving .scenery {
+    animation: approach-room 500ms 900ms ease-in-out backwards;
+  }
+  .passage {
+    filter: var(--tone);
+    pointer-events: none;
+    animation: through-arch 1850ms ease-in-out forwards;
+  }
+  .passage svg {
+    display: block;
+  }
+  .passage > svg,
+  .door-leaf {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    filter: var(--tone);
-    pointer-events: none;
-    animation: through-arch 620ms 310ms ease-in-out both;
+  }
+  .padlock {
+    animation: unlock 860ms ease-in-out forwards;
+    transform-origin: center;
+  }
+  .shackle {
+    transform-origin: 514px 245px;
+    animation: release 300ms 180ms ease-out forwards;
+  }
+  .lock-glint {
+    transform-origin: 597px 192px;
+    animation: glint 340ms 250ms ease-out both;
+  }
+  .doorway {
+    position: absolute;
+    left: 36.1111%;
+    top: 15.27%;
+    width: 27.7778%;
+    height: 64.9907%;
+    overflow: hidden;
+    border-radius: 50% 50% 0 0 / 43% 43% 0 0;
+    perspective: 82cqw;
+    perspective-origin: left center;
   }
   .door-leaf {
-    transform-origin: 390px 260px;
-    animation: open-door 570ms ease-in-out both;
+    border-radius: inherit;
+    transform-origin: left center;
+    box-shadow:
+      3px 0 #542714,
+      5px 0 #200f15;
+    animation: open-door 560ms 720ms ease-in-out forwards;
   }
-  .door-shadow {
-    animation: enter-light 600ms 180ms ease-out both;
+}
+@keyframes frame-door {
+  21%,
+  79% {
+    height: min(58cqw, 34svh);
+  }
+}
+@keyframes step-aside {
+  16%,
+  83% {
+    transform: translateX(-110%);
+  }
+}
+@keyframes show-room {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes unlock {
+  0% {
+    transform: scale(1);
+  }
+  36%,
+  65% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: translateY(78%) rotate(22deg) scale(1.2);
+  }
+}
+@keyframes release {
+  40% {
+    transform: translateY(-16px);
+  }
+  80% {
+    transform: translateY(-16px) rotate(-33deg);
+  }
+  100% {
+    transform: translateY(-16px) rotate(-26deg);
+  }
+}
+@keyframes glint {
+  0%,
+  100% {
+    transform: scale(0);
+  }
+  42% {
+    transform: scale(1);
   }
 }
 @keyframes open-door {
   to {
-    transform: perspective(850px) rotateY(92deg);
+    transform: rotateY(95deg);
   }
 }
 @keyframes through-arch {
   0% {
     transform: scale(1);
   }
-  99% {
-    visibility: visible;
+  24%,
+  64% {
+    transform: scale(1.14);
   }
   100% {
     transform: scale(4.3);
     visibility: hidden;
   }
 }
-@keyframes enter-light {
+@keyframes approach-room {
   from {
-    opacity: 0.92;
-  }
-  to {
-    opacity: 0;
+    transform: scale(0.82);
+    opacity: 0.42;
   }
 }
 .columns,
